@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday in Mandalay</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0
+}
+
+body{
+ font-family:"Pyidaungsu","Segoe UI",sans-serif;
+ overflow:hidden;
+ background:#031827;
+ color:white
+}
+
+.slider{
+ display:flex;
+ width:700vw;
+ height:100vh;
+ transition:.7s ease
+}
+
+.slide{
+ width:100vw;
+ height:100vh;
+ flex-shrink:0;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:
+ radial-gradient(circle at 50% 10%,#65eaff55,transparent 35%),
+ linear-gradient(135deg,#063b59,#087e9d,#021c34)
+}
+
+.overlay{
+ position:absolute;
+ inset:0;
+ background:#00182755
+}
+
+.content{
+ position:relative;
+ z-index:5;
+ width:90%;
+ max-width:950px;
+ text-align:center
+}
+
+.num{
+ position:absolute;
+ right:18px;
+ top:18px;
+ z-index:20;
+ background:#0007;
+ padding:7px 14px;
+ border-radius:20px
+}
+
+h1{
+ font-size:55px;
+ text-shadow:0 0 25px #7ceeff
+}
+
+h2{
+ font-size:34px;
+ margin-bottom:18px
+}
+
+p{
+ line-height:1.8
+}
+
+
+/* ===== JELLYFISH ===== */
+
+.jelly{
+ position:absolute;
+ opacity:.4;
+ z-index:1;
+ animation:float 6s infinite ease-in-out
+}
+
+.head{
+ width:65px;
+ height:48px;
+ border-radius:50% 50% 40% 40%;
+ background:#d7fbff;
+ box-shadow:0 0 30px #70edff
+}
+
+.tent{
+ display:flex;
+ justify-content:center;
+ gap:8px
+}
+
+.tent i{
+ display:block;
+ width:3px;
+ height:45px;
+ background:#baf8ff;
+ border-radius:50%;
+ animation:wave 1.4s infinite
+}
+
+.j1{
+ left:7%;
+ top:15%
+}
+
+.j2{
+ right:8%;
+ top:20%;
+ transform:scale(1.2)
+}
+
+.j3{
+ left:18%;
+ bottom:10%;
+ transform:scale(.7)
+}
+
+.j4{
+ right:20%;
+ bottom:8%;
+ transform:scale(.8)
+}
+
+@keyframes float{
+ 50%{
+  transform:translateY(-35px) translateX(20px)
+ }
+}
+
+@keyframes wave{
+ 50%{
+  transform:rotate(12deg)
+ }
+}
+
+
+/* ===== MUSIC ===== */
+
+.note{
+ position:absolute;
+ font-size:35px;
+ color:white;
+ text-shadow:0 0 15px #6ff;
+ z-index:3;
+ animation:music 4s infinite ease-in-out;
+ pointer-events:none
+}
+
+.n1{
+ left:20%;
+ bottom:25%
+}
+
+.n2{
+ left:35%;
+ bottom:35%;
+ animation-delay:1s
+}
+
+.n3{
+ right:30%;
+ bottom:30%;
+ animation-delay:2s
+}
+
+.n4{
+ right:18%;
+ bottom:40%;
+ animation-delay:3s
+}
+
+@keyframes music{
+ 0%{
+  transform:translateY(30px) rotate(-10deg);
+  opacity:0
+ }
+ 30%{
+  opacity:1
+ }
+ 100%{
+  transform:translateY(-150px) rotate(15deg);
+  opacity:0
+ }
+}
+
+
+/* ===== BUTTON ===== */
+
+.next{
+ margin-top:25px;
+ padding:11px 27px;
+ border:0;
+ border-radius:25px;
+ background:white;
+ color:#07506b;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+ transition:.3s
+}
+
+.next:hover{
+ transform:scale(1.08);
+ background:#baf7ff
+}
+
+
+/* ===== SLIDE 1 ===== */
+
+.profile img{
+ width:170px;
+ height:170px;
+ border-radius:50%;
+ object-fit:cover;
+ border:5px solid white;
+ box-shadow:0 0 35px #75ecff;
+ animation:photo 1.2s
+}
+
+.profile h1{
+ margin-top:18px;
+ animation:left 1s
+}
+
+.profile p{
+ font-size:20px;
+ animation:right 1.2s
+}
+
+@keyframes photo{
+ from{
+  opacity:0;
+  transform:scale(.5)
+ }
+ to{
+  opacity:1;
+  transform:scale(1)
+ }
+}
+
+@keyframes left{
+ from{
+  opacity:0;
+  transform:translateX(-70px)
+ }
+ to{
+  opacity:1;
+  transform:translateX(0)
+ }
+}
+
+@keyframes right{
+ from{
+  opacity:0;
+  transform:translateX(70px)
+ }
+ to{
+  opacity:1;
+  transform:translateX(0)
+ }
+}
+
+
+/* ===== SLIDE 2 VIDEO ===== */
+
+.videoBox{
+ background:#ffffffdd;
+ padding:18px;
+ border-radius:28px;
+ box-shadow:0 15px 40px #0005
+}
+
+.videoBox iframe{
+ width:100%;
+ height:430px;
+ border:0;
+ border-radius:20px
+}
+
+
+/* ===== SLIDE 3 GALLERY ===== */
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px
+}
+
+.gallery .card{
+ position:relative;
+ height:185px;
+ overflow:hidden;
+ border-radius:22px;
+ cursor:pointer;
+ box-shadow:0 10px 30px #0005
+}
+
+.gallery img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.4s
+}
+
+.gallery .card:hover img{
+ transform:scale(1.08)
+}
+
+.info{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+ text-align:center;
+ background:#063b59e8;
+ opacity:0;
+ transition:.3s
+}
+
+.card.active .info{
+ opacity:1
+}
+
+
+/* ===== SLIDE 4 DESTINATION ===== */
+
+.destinations{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px
+}
+
+.destinations div{
+ position:relative;
+ height:210px;
+ border-radius:25px;
+ overflow:hidden;
+ cursor:pointer;
+ box-shadow:0 12px 30px #0006;
+ transition:.4s;
+ border:2px solid transparent
+}
+
+.destinations img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s
+}
+
+.destinations span{
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:0;
+ padding:14px 5px;
+ background:#03283ddd;
+ font-weight:bold
+}
+
+.destinations div:hover{
+ transform:translateY(-10px) scale(1.03);
+ border-color:#8af5ff;
+ box-shadow:0 15px 35px #5ceaff66
+}
+
+.destinations div:hover img{
+ transform:scale(1.1)
+}
+
+.destinations div.selected{
+ transform:translateY(-8px) scale(1.04);
+ border-color:white
+}
+
+#placeInfo{
+ margin:18px auto 0;
+ padding:12px 20px;
+ width:max-content;
+ max-width:90%;
+ border-radius:20px;
+ background:#ffffffed;
+ color:#06445b;
+ font-weight:bold;
+ box-shadow:0 8px 25px #0004
+}
+
+
+/* ===== SLIDE 5 ===== */
+
+.practice{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px
+}
+
+.practice div{
+ padding:30px 15px;
+ background:#ffffffed;
+ color:#073047;
+ border-radius:25px;
+ box-shadow:0 12px 30px #0005;
+ transition:.3s
+}
+
+.practice div:hover{
+ transform:translateY(-8px)
+}
+
+.practice b{
+ font-size:40px
+}
+
+.practice h3{
+ color:#087d9e;
+ margin:10px
+}
+
+
+/* ===== QUIZ ===== */
+
+.quiz{
+ max-width:650px;
+ margin:auto;
+ padding:30px;
+ border-radius:28px;
+ background:#06283ced;
+ box-shadow:0 15px 40px #0007
+}
+
+.question{
+ font-size:20px;
+ margin:20px 0
+}
+
+.options{
+ display:grid;
+ gap:10px
+}
+
+.options button{
+ padding:12px;
+ border:0;
+ border-radius:18px;
+ cursor:pointer;
+ font-size:16px
+}
+
+.correct{
+ background:#72e3a0!important
+}
+
+.wrong{
+ background:#ff9292!important
+}
+
+#feedback{
+ min-height:25px;
+ margin:13px
+}
+
+#nextQ{
+ display:none
+}
+
+#result{
+ font-size:25px;
+ margin-top:15px
+}
+
+
+/* ===== LAMP ===== */
+
+.lamp{
+ position:fixed;
+ right:18px;
+ bottom:20px;
+ z-index:999;
+ width:55px;
+ height:55px;
+ border:0;
+ border-radius:50%;
+ background:white;
+ font-size:27px;
+ cursor:pointer;
+ box-shadow:0 0 20px #7ceeff
+}
+
+.controls{
+ position:fixed;
+ right:18px;
+ bottom:85px;
+ z-index:998;
+ display:none;
+ flex-direction:column;
+ gap:8px
+}
+
+.controls.show{
+ display:flex
+}
+
+.controls button{
+ border:0;
+ padding:10px 17px;
+ border-radius:20px;
+ background:white;
+ color:#06465d;
+ font-weight:bold;
+ cursor:pointer
+}
+
+
+/* ===== THANK YOU ===== */
+
+.thanks h1{
+ font-size:60px
+}
+
+.thanks p{
+ font-size:20px
+}
+
+
+/* ===== MOBILE ===== */
+
+@media(max-width:700px){
+
+ h1{
+  font-size:38px
+ }
+
+ h2{
+  font-size:27px
+ }
+
+ .profile img{
+  width:140px;
+  height:140px
+ }
+
+ .videoBox iframe{
+  height:230px
+ }
+
+ .gallery{
+  grid-template-columns:repeat(2,1fr)
+ }
+
+ .gallery .card{
+  height:140px
+ }
+
+ .destinations{
+  grid-template-columns:repeat(2,1fr);
+  gap:10px
+ }
+
+ .destinations div{
+  height:145px
+ }
+
+ .destinations span{
+  font-size:12px;
+  padding:9px 3px
+ }
+
+ .practice{
+  grid-template-columns:repeat(3,1fr);
+  gap:8px
+ }
+
+ .practice div{
+  padding:18px 6px
+ }
+
+ .practice b{
+  font-size:28px
+ }
+
+ .practice p{
+  font-size:12px
+ }
+
+ .quiz{
+  padding:22px 15px
+ }
+
+ .thanks h1{
+  font-size:42px
+ }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="slider" id="slider">
+
+
+<!-- ================= SLIDE 1 ================= -->
+
+<section class="slide">
+
+<div class="overlay"></div>
+
+<div class="jelly j1">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<div class="jelly j2">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<div class="note n1">♪</div>
+<div class="note n2">♫</div>
+<div class="note n3">♪</div>
+<div class="note n4">♫</div>
+
+<span class="num">1 / 7</span>
+
+<div class="content profile">
+
+<img src="p1.jpg">
+
+<h1>Ma Thet Mon Soe</h1>
+
+<p>✨ Holiday in Mandalay ✨</p>
+
+<button class="next" onclick="playTune();next()">
+Next → 🎵
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= SLIDE 2 ================= -->
+
+<section class="slide">
+
+<div class="overlay"></div>
+
+<div class="jelly j3">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<span class="num">2 / 7</span>
+
+<div class="content">
+
+<h2>🏯 Holiday in Mandalay</h2>
+
+<div class="videoBox">
+
+<iframe
+src="https://www.youtube.com/embed/GR1_1HQzMMA"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<button class="next" onclick="next()">
+Next →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= SLIDE 3 ================= -->
+
+<section class="slide">
+
+<div class="overlay"></div>
+
+<div class="jelly j2">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<span class="num">3 / 7</span>
+
+<div class="content">
+
+<h2>🖼️ Gallery Walk</h2>
+
+<p style="margin-bottom:18px">
+ပုံကိုနှိပ်ပြီး လေ့လာပါ
+</p>
+
+<div class="gallery">
+
+<div class="card" onclick="gallery(this)">
+<img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500">
+<div class="info">
+🏯 Mandalay Palace<br>
+သမိုင်းဝင်နေရာတစ်ခု
+</div>
+</div>
+
+<div class="card" onclick="gallery(this)">
+<img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=500">
+<div class="info">
+🌉 U Bein Bridge<br>
+Amarapura တွင်ရှိသည်
+</div>
+</div>
+
+<div class="card" onclick="gallery(this)">
+<img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500">
+<div class="info">
+⛰️ Mandalay Hill<br>
+ထင်ရှားသောနေရာ
+</div>
+</div>
+
+<div class="card" onclick="gallery(this)">
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500">
+<div class="info">
+🛕 Pagoda<br>
+လှပသောဘုရားများ
+</div>
+</div>
+
+<div class="card" onclick="gallery(this)">
+<img src="https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?w=500">
+<div class="info">
+🏙️ Mandalay City<br>
+ယဉ်ကျေးမှုကြွယ်ဝသောမြို့
+</div>
+</div>
+
+<div class="card" onclick="gallery(this)">
+<img src="https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?w=500">
+<div class="info">
+📸 Travel<br>
+အမှတ်တရများ
+</div>
+</div>
+
+</div>
+
+<button class="next" onclick="next()">
+Next →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= SLIDE 4 ================= -->
+
+<section class="slide">
+
+<div class="overlay"></div>
+
+<div class="jelly j1">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<span class="num">4 / 7</span>
+
+<div class="content">
+
+<h2>🗺️ Discover Mandalay</h2>
+
+<p style="margin-bottom:18px">
+Where would you like to visit?
+</p>
+
+<div class="destinations">
+
+<div onclick="showPlace(this,
+'🏯 Mandalay Palace',
+'A famous historical place in Mandalay.')">
+
+<img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500">
+
+<span>
+🏯<br>
+Mandalay Palace
+</span>
+
+</div>
+
+
+<div onclick="showPlace(this,
+'🌉 U Bein Bridge',
+'A beautiful bridge near Amarapura.')">
+
+<img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=500">
+
+<span>
+🌉<br>
+U Bein Bridge
+</span>
+
+</div>
+
+
+<div onclick="showPlace(this,
+'⛰️ Mandalay Hill',
+'A popular place to enjoy the view of Mandalay.')">
+
+<img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500">
+
+<span>
+⛰️<br>
+Mandalay Hill
+</span>
+
+</div>
+
+
+<div onclick="showPlace(this,
+'🛕 Kuthodaw Pagoda',
+'A famous cultural and religious site.')">
+
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500">
+
+<span>
+🛕<br>
+Kuthodaw Pagoda
+</span>
+
+</div>
+
+</div>
+
+<div id="placeInfo">
+👆 Choose a destination
+</div>
+
+<button class="next" onclick="next()">
+Next → ✈️
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= SLIDE 5 ================= -->
+
+<section class="slide">
+
+<div class="overlay"></div>
+
+<div class="jelly j3">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<span class="num">5 / 7</span>
+
+<div class="content">
+
+<h2>✈️ Let's Practice</h2>
+
+<div class="practice">
+
+<div>
+<b>📍</b>
+<h3>Place</h3>
+<p>Choose a place to visit.</p>
+</div>
+
+<div>
+<b>💬</b>
+<h3>Talk</h3>
+<p>Talk about your trip.</p>
+</div>
+
+<div>
+<b>✏️</b>
+<h3>Write</h3>
+<p>Write about your holiday.</p>
+</div>
+
+</div>
+
+<button class="next" onclick="next()">
+Next → 🧠
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= SLIDE 6 ================= -->
+
+<section class="slide">
+
+<div class="overlay"></div>
+
+<div class="jelly j2">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<span class="num">6 / 7</span>
+
+<div class="content">
+
+<div class="quiz">
+
+<h2>🧠 Quick Quiz</h2>
+
+<small id="qnum">
+Question 1 / 5
+</small>
+
+<div class="question" id="question"></div>
+
+<div class="options" id="options"></div>
+
+<div id="feedback"></div>
+
+<button
+class="next"
+id="nextQ"
+onclick="nextQuiz()">
+
+Next Question →
+
+</button>
+
+<div id="result"></div>
+
+<button
+class="next"
+id="go7"
+onclick="next()"
+style="display:none">
+
+Next → 🪼
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SLIDE 7 ================= -->
+
+<section class="slide">
+
+<div class="overlay"></div>
+
+<div class="jelly j1">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<div class="jelly j2">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<div class="jelly j3">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<div class="jelly j4">
+<div class="head"></div>
+<div class="tent">
+<i></i><i></i><i></i>
+</div>
+</div>
+
+<span class="num">7 / 7</span>
+
+<div class="content thanks">
+
+<h1>Thank You 🪼</h1>
+
+<p>Thank you for your attention!</p>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- ================= LAMP CONTROL ================= -->
+
+<button class="lamp" onclick="toggleControl()">
+💡
+</button>
+
+<div class="controls" id="controls">
+
+<button onclick="home()">
+⌂ Home
+</button>
+
+<button onclick="back()">
+← Back
+</button>
+
+<button onclick="next()">
+Next →
+</button>
+
+</div>
+
+
+<script>
+
+/* ===== SLIDE CONTROL ===== */
+
+let slide=0;
+
+function show(){
+
+document.getElementById("slider").style.transform=
+`translateX(-${slide*100}vw)`;
+
+}
+
+function next(){
+
+if(slide<6){
+slide++;
+show();
+}
+
+}
+
+function back(){
+
+if(slide>0){
+slide--;
+show();
+}
+
+}
+
+function home(){
+
+slide=0;
+show();
+
+}
+
+
+/* ===== LAMP ===== */
+
+function toggleControl(){
+
+document
+.getElementById("controls")
+.classList.toggle("show");
+
+}
+
+
+/* ===== MUSIC ===== */
+
+function playTune(){
+
+const ctx=
+new (window.AudioContext||
+window.webkitAudioContext)();
+
+const notes=[
+523,659,784,659,
+523,392,523
+];
+
+notes.forEach((freq,i)=>{
+
+let o=ctx.createOscillator();
+let g=ctx.createGain();
+
+o.type="sine";
+o.frequency.value=freq;
+
+let t=ctx.currentTime+i*.22;
+
+g.gain.setValueAtTime(0,t);
+
+g.gain.linearRampToValueAtTime(
+.12,t+.03
+);
+
+g.gain.exponentialRampToValueAtTime(
+.001,t+.2
+);
+
+o.connect(g);
+g.connect(ctx.destination);
+
+o.start(t);
+o.stop(t+.22);
+
+});
+
+}
+
+
+/* ===== GALLERY ===== */
+
+function gallery(x){
+
+document
+.querySelectorAll(".gallery .card")
+.forEach(c=>
+c.classList.remove("active")
+);
+
+x.classList.add("active");
+
+}
+
+
+/* ===== DESTINATION ===== */
+
+function showPlace(card,title,text){
+
+document
+.querySelectorAll(".destinations div")
+.forEach(x=>
+x.classList.remove("selected")
+);
+
+card.classList.add("selected");
+
+document.getElementById("placeInfo").innerHTML=
+`${title}<br><small>${text}</small>`;
+
+}
+
+
+/* ===== QUIZ ===== */
+
+const quiz=[
+
+[
+"Mandalay Palace သည် ဘာဖြစ်သနည်း?",
+[
+"သမိုင်းဝင်နေရာ",
+"ကမ်းခြေ",
+"တောင်",
+"ကျွန်း"
+],
+0
+],
+
+[
+"U Bein Bridge သည် ဘယ်မှာရှိသနည်း?",
+[
+"ပုဂံ",
+"အမရပူရ",
+"ရန်ကုန်",
+"နေပြည်တော်"
+],
+1
+],
+
+[
+"Mandalay Hill သည် ဘာဖြစ်သနည်း?",
+[
+"မြစ်",
+"တောင်",
+"ကမ်းခြေ",
+"ကျွန်း"
+],
+1
+],
+
+[
+"Gallery Walk တွင် ဘာလုပ်သနည်း?",
+[
+"အိပ်ခြင်း",
+"ပြေးခြင်း",
+"ပုံများကိုလေ့လာခြင်း",
+"ချက်ပြုတ်ခြင်း"
+],
+2
+],
+
+[
+"Holiday in Mandalay တွင် ဘာကိုလေ့လာသနည်း?",
+[
+"မန္တလေး၏နေရာများ",
+"အာကာသ",
+"သဲကန္တာရ",
+"နှင်းတောင်"
+],
+0
+]
+
+];
+
+let qi=0;
+let score=0;
+
+
+function loadQuiz(){
+
+let q=quiz[qi];
+
+qnum.innerText=
+`Question ${qi+1} / 5`;
+
+question.innerText=q[0];
+
+options.innerHTML="";
+
+feedback.innerText="";
+
+nextQ.style.display="none";
+
+q[1].forEach((text,i)=>{
+
+let b=document.createElement("button");
+
+b.innerText=text;
+
+b.onclick=()=>answer(i,b);
+
+options.appendChild(b);
+
+});
+
+}
+
+
+function answer(i,b){
+
+let q=quiz[qi];
+
+document
+.querySelectorAll(".options button")
+.forEach(x=>x.disabled=true);
+
+if(i===q[2]){
+
+b.classList.add("correct");
+
+feedback.innerText="✓ Correct!";
+
+score++;
+
+}else{
+
+b.classList.add("wrong");
+
+feedback.innerText="✗ Try again!";
+
+document
+.querySelectorAll(".options button")
+[q[2]]
+.classList.add("correct");
+
+}
+
+nextQ.style.display="inline-block";
+
+}
+
+
+function nextQuiz(){
+
+qi++;
+
+if(qi<5){
+
+loadQuiz();
+
+}else{
+
+question.style.display="none";
+
+options.style.display="none";
+
+feedback.style.display="none";
+
+nextQ.style.display="none";
+
+qnum.style.display="none";
+
+result.innerText=
+`🎉 Score: ${score} / 5`;
+
+document
+.getElementById("go7")
+.style.display="inline-block";
+
+}
+
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>
